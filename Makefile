@@ -29,13 +29,13 @@ clean:
 
 # nix-based build (no local Go required)
 nix-build:
-	nix build .#default
+	nix-shell --run "go build -ldflags '-s -w' -o $(BINARY) ./cmd/xtaserver"
 
 nix-run:
-	nix run .#default
+	nix-shell --run "go run ./cmd/xtaserver"
 
 nix-dev:
-	nix develop
+	nix-shell
 
 # Quick smoke test against a running server
 smoke: ADMIN_TOKEN ?= dev-admin-token

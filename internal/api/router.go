@@ -25,9 +25,11 @@ func NewServer(cfg *config.Config, database *db.DB) http.Handler {
 	}
 	r.Use(middleware.Recoverer)
 
-	r.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
+	health := func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
-	})
+	}
+	r.Get("/healthz", health)
+	r.Get("/api/v1/health", health)
 
 	r.Route("/api/v1", func(r chi.Router) {
 		// Public: machine enrollment
