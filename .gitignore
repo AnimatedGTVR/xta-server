@@ -1,4 +1,4 @@
-xtaserver
+/xtaserver
 *.db
 *.db-wal
 *.db-shm
