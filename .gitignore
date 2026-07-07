@@ -1,0 +1,6 @@
+xtaserver
+*.db
+*.db-wal
+*.db-shm
+vendor/
+out/
